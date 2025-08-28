@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titulo }} - Versión Web</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        
+        .document-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .titulo-principal {
+            color: #2c3e50;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        
+        .titulo-seccion {
+            color: #34495e;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 4px solid #3498db;
+            background-color: #ecf0f1;
+            padding: 12px 15px;
+        }
+        
+        .subtitulo {
+            color: #5a6c7d;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .parrafo {
+            text-align: justify;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #2c3e50;
+        }
+        
+        .parrafo strong {
+            color: #2980b9;
+            font-weight: 600;
+        }
+        
+        .placeholder {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px dashed #ffc107;
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        .toolbar {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 15px 0;
+            border-bottom: 1px solid #dee2e6;
+            margin-bottom: 20px;
+            z-index: 100;
+        }
+        
+        .btn-copy {
+            background: #28a745;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-copy:hover {
+            background: #218838;
+            transform: translateY(-1px);
+        }
+        
+        .btn-download {
+            background: #007bff;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-left: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .btn-download:hover {
+            background: #0056b3;
+            color: white;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+        
+        .copy-feedback {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            display: none;
+            z-index: 1000;
+            font-weight: 500;
+        }
+        
+        .content-area {
+            border: 1px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            background: #fdfdfd;
+        }
+        
+        @media print {
+            .toolbar { display: none; }
+            .document-container { box-shadow: none; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="toolbar">
+            <div class="d-flex justify-content-center">
+                <button class="btn-copy" onclick="copyToClipboard()">
+                    📋 Copiar Todo el Documento
+                </button>
+                <a href="javascript:history.back()" class="btn-download">
+                    ⬅️ Volver
+                </a>
+                <button class="btn-copy" onclick="window.print()" style="background: #6c757d; margin-left: 10px;">
+                    🖨️ Imprimir
+                </button>
+            </div>
+        </div>
+        
+        <div class="document-container" id="document-content">
+            <div class="content-area">
+                {{ contenido|safe }}
+            </div>
+        </div>
+        
+        <div class="text-center mb-4">
+            <small class="text-muted">
+                💡 <strong>Tip:</strong> Usa Ctrl+A para seleccionar todo, luego Ctrl+C para copiar y Ctrl+V para pegar en Word/Google Docs
+            </small>
+        </div>
+    </div>
+    
+    <div class="copy-feedback" id="copyFeedback">
+        ✅ ¡Documento copiado al portapapeles!
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            const content = document.getElementById('document-content');
+            const range = document.createRange();
+            range.selectNode(content);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            
+            try {
+                document.execCommand('copy');
+                showCopyFeedback();
+            } catch (err) {
+                console.error('Error al copiar:', err);
+                // Fallback: seleccionar el texto para que el usuario pueda copiarlo manualmente
+                alert('Selecciona el texto y usa Ctrl+C para copiar');
+            }
+        }
+        
+        function showCopyFeedback() {
+            const feedback = document.getElementById('copyFeedback');
+            feedback.style.display = 'block';
+            setTimeout(() => {
+                feedback.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Limpiar selección al hacer clic fuera
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.btn-copy')) {
+                window.getSelection().removeAllRanges();
+            }
+        });
+    </script>
+</body>
+</html>

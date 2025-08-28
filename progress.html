@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generando Política PSAV - Por favor espere...</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .progress-container { 
+            max-width: 900px; 
+            margin-top: 5vh;
+        }
+        .progress-card {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+        .status-message {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .status-detail {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .progress-sidebar {
+            background: rgba(0,0,0,0.05);
+            border-radius: 15px;
+            min-height: 400px;
+        }
+        .step-item {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .step-completed {
+            background: rgba(40, 167, 69, 0.1);
+            border-left: 4px solid #28a745;
+        }
+        .step-current {
+            background: rgba(0, 123, 255, 0.1);
+            border-left: 4px solid #007bff;
+        }
+        .step-pending {
+            background: rgba(108, 117, 125, 0.1);
+            border-left: 4px solid #6c757d;
+        }
+        .download-ready {
+            animation: bounce 1s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .emoji {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container progress-container">
+        <div class="row">
+            <!-- Progreso principal -->
+            <div class="col-md-8">
+                <div class="card progress-card p-4">
+                    <div class="text-center mb-4">
+                        <h2 class="mb-3">🤖 Generando tu Política PSAV</h2>
+                        <p class="text-muted">Nuestro sistema de IA está creando un documento profesional personalizado para tu empresa.</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="status-message" id="status-message">
+                            🚀 Preparando generación...
+                        </div>
+                        <div class="status-detail" id="status-detail">
+                            Inicializando sistema de inteligencia artificial...
+                        </div>
+                        
+                        <div class="progress mb-3" style="height: 25px;">
+                            <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" 
+                                 role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                                <span id="progress-text">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="download-section" class="text-center" style="display: none;">
+                        <div class="alert alert-success download-ready">
+                            <h4>✅ ¡Documento generado exitosamente!</h4>
+                            <p class="mb-3">Tu política PSAV personalizada está lista. Elige tu formato preferido:</p>
+                            <div class="d-grid gap-2 d-md-block">
+                                <a id="download-btn" href="#" class="btn btn-success btn-lg me-2">
+                                    📄 Descargar Word (.docx)
+                                </a>
+                                <a id="web-btn" href="#" class="btn btn-primary btn-lg" target="_blank">
+                                    🌐 Ver Versión Web (Copiar/Pegar)
+                                </a>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <a href="/" class="btn btn-outline-primary">🔄 Generar Otra Política</a>
+                        </div>
+                    </div>
+                    
+                    <div id="error-section" class="text-center" style="display: none;">
+                        <div class="alert alert-danger">
+                            <h4>❌ Error durante la generación</h4>
+                            <p id="error-detail" class="mb-3">Ha ocurrido un error inesperado.</p>
+                            <a href="/" class="btn btn-danger">🔄 Volver a Intentar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar de progreso detallado -->
+            <div class="col-md-4">
+                <div class="card progress-card p-4">
+                    <h5 class="mb-3">📋 Proceso de Generación</h5>
+                    <div class="progress-sidebar p-3">
+                        <div class="step-item step-pending" id="step-1">
+                            <div class="emoji">🔄</div>
+                            <strong>Inicialización</strong><br>
+                            <small>Preparando el sistema</small>
+                        </div>
+                        <div class="step-item step-pending" id="step-2">
+                            <div class="emoji">📋</div>
+                            <strong>Procesando Plantilla</strong><br>
+                            <small>Extrayendo secciones</small>
+                        </div>
+                        <div class="step-item step-pending" id="step-3">
+                            <div class="emoji">🤖</div>
+                            <strong>Generación con IA</strong><br>
+                            <small>Creando contenido profesional</small>
+                        </div>
+                        <div class="step-item step-pending" id="step-4">
+                            <div class="emoji">📝</div>
+                            <strong>Ensamblando Documento</strong><br>
+                            <small>Estructurando contenido</small>
+                        </div>
+                        <div class="step-item step-pending" id="step-5">
+                            <div class="emoji">💾</div>
+                            <strong>Finalizando</strong><br>
+                            <small>Preparando descarga</small>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3 p-3" style="background: rgba(0,0,0,0.05); border-radius: 10px;">
+                        <h6>💡 ¿Sabías que...?</h6>
+                        <p class="small mb-0">Este generador utiliza IA avanzada especializada en regulaciones financieras de El Salvador para crear políticas que cumplen con los estándares PSAV.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.3/socket.io.js"></script>
+    <script>
+        const socket = io();
+        
+        // Elementos DOM
+        const statusMessage = document.getElementById('status-message');
+        const statusDetail = document.getElementById('status-detail');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const downloadSection = document.getElementById('download-section');
+        const errorSection = document.getElementById('error-section');
+        const downloadBtn = document.getElementById('download-btn');
+        const errorDetail = document.getElementById('error-detail');
+        
+        // Función para actualizar paso
+        function updateStep(stepNum, status) {
+            const step = document.getElementById(`step-${stepNum}`);
+            if (step) {
+                step.className = `step-item step-${status}`;
+            }
+        }
+        
+        // Manejar actualizaciones de progreso
+        socket.on('progress_update', function(data) {
+            statusMessage.textContent = data.message;
+            statusDetail.textContent = data.detail;
+            
+            if (data.progress) {
+                progressBar.style.width = data.progress + '%';
+                progressBar.setAttribute('aria-valuenow', data.progress);
+                progressText.textContent = data.progress + '%';
+                
+                // Actualizar pasos basado en el progreso
+                if (data.progress >= 5) updateStep(1, 'completed');
+                if (data.progress >= 15) updateStep(1, 'completed'), updateStep(2, 'current');
+                if (data.progress >= 25) updateStep(2, 'completed'), updateStep(3, 'current');
+                if (data.progress >= 95) updateStep(3, 'completed'), updateStep(4, 'completed'), updateStep(5, 'current');
+            }
+        });
+        
+        // Manejar generación completada
+        socket.on('generation_complete', function(data) {
+            statusMessage.textContent = data.message;
+            statusDetail.textContent = data.detail;
+            progressBar.style.width = '100%';
+            progressBar.setAttribute('aria-valuenow', 100);
+            progressText.textContent = '100%';
+            
+            // Actualizar todos los pasos como completados
+            for (let i = 1; i <= 5; i++) {
+                updateStep(i, 'completed');
+            }
+            
+            // Mostrar botones de descarga y versión web
+            downloadBtn.href = data.download_url;
+            if (data.web_url) {
+                const webBtn = document.getElementById('web-btn');
+                webBtn.href = data.web_url;
+            }
+            downloadSection.style.display = 'block';
+            
+            // Cambiar color de la barra de progreso
+            progressBar.classList.remove('bg-primary');
+            progressBar.classList.add('bg-success');
+        });
+        
+        // Manejar errores
+        socket.on('generation_error', function(data) {
+            statusMessage.textContent = data.message;
+            statusDetail.textContent = data.detail;
+            errorDetail.textContent = data.detail;
+            errorSection.style.display = 'block';
+            
+            // Cambiar color de la barra de progreso
+            progressBar.classList.remove('bg-primary');
+            progressBar.classList.add('bg-danger');
+        });
+        
+        // Iniciar el proceso automáticamente cuando se carga la página
+        document.addEventListener('DOMContentLoaded', function() {
+            // Obtener datos del formulario desde sessionStorage
+            const formDataStr = sessionStorage.getItem('formData');
+            
+            if (formDataStr) {
+                const formData = JSON.parse(formDataStr);
+                
+                // Mostrar información inicial
+                statusMessage.textContent = '🔗 Conectando con el servidor...';
+                statusDetail.textContent = `Plantilla: ${formData.plantilla.replace('.docx', '').replace('Plantilla — ', '')}`;
+                
+                // Conectar y enviar datos
+                socket.on('connect', function() {
+                    console.log('Conectado al servidor');
+                    statusMessage.textContent = '🚀 Iniciando generación...';
+                    statusDetail.textContent = 'Enviando datos al sistema de IA...';
+                    
+                    // Enviar datos para iniciar la generación
+                    socket.emit('start_generation', formData);
+                });
+                
+                // Limpiar sessionStorage
+                sessionStorage.removeItem('formData');
+            } else {
+                // Si no hay datos, mostrar error
+                statusMessage.textContent = '❌ Error: No se encontraron datos del formulario';
+                statusDetail.textContent = 'Por favor regrese al formulario principal.';
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

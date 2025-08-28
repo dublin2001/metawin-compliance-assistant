@@ -1,0 +1,17 @@
+## Sección: Introducción y Objetivos de Seguridad de la Información
+
+## Sección: Marco Legal y Regulatorio Aplicable
+
+## Sección: Clasificación y Protección de Datos
+
+## Sección: Control de Acceso y Autenticación
+
+## Sección: Seguridad de Infraestructura y Redes
+
+## Sección: Gestión de Incidentes de Seguridad
+
+## Sección: Continuidad del Negocio y Recuperación ante Desastres
+
+## Sección: Cumplimiento y Auditoría de Seguridad
+
+## Sección: Concienciación y Capacitación en Seguridad
